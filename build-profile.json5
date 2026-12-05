@@ -1,0 +1,68 @@
+{
+  "app": {
+    // ⚠ 签名材料在 ~/.ohos/config 下按 bundleName 生成，本机现有两份材料分别属于
+    //   dev.sakuraneko.DeepSeek.OH 与 com.lyricblossom.monitor，**不能跨 bundleName 复用**
+    //   （debug 型 profile 内写死了 bundle-name，bundleName 不匹配会在安装期报签名校验失败）。
+    //   因此本工程默认留空，先产出未签名 HAP 用于编译/静态验证。
+    //   要真机安装：DevEco Studio → File → Project Structure → Signing Configs →
+    //   勾选 "Automatically generate signature" → Apply，DevEco 会把 signingConfigs 回写进本文件。
+    "signingConfigs": [],
+    "products": [
+      {
+        "name": "default",
+        // 本机 DevEco Studio 26.0（sdk/default：openharmony apiVersion 26 / 26.0.0.105）。
+        // 只使用经 sysResource.js / d.ts 核对过的 API 26 接口，不做跨版本降级分支。
+        "compatibleSdkVersion": "26.0.0",
+        "targetSdkVersion": "26.0.0",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      },
+      {
+        // ── API 23+ 兼容包 ────────────────────────────────────────────────
+        // 给低版本设备（HarmonyOS 6.1.0 / API 23 起）也能安装的产物。
+        // 版本号写法必须是"平台版本(API)"形态（API 10–25 写点分式会报 00306042）；
+        // 只降 compatibleSdkVersion、targetSdkVersion 保持最新 —— 新语义照跑，
+        // 装置门槛下压。构建：hvigorw ... -p product=compat23
+        // 产物：entry/build/default/outputs/compat23/…（构建后以实际路径为准）
+        "name": "compat23",
+        "compatibleSdkVersion": "6.1.0(23)",
+        "targetSdkVersion": "26.0.0",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug"
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default",
+            "compat23"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1368 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "拷贝homo 原生鸿蒙移植入口模块"
+    },
+    {
+      "name": "ability_desc",
+      "value": "拷贝homo"
+    },
+    {
+      "name": "tab_home",
+      "value": "首页"
+    },
+    {
+      "name": "tab_rank",
+      "value": "排行"
+    },
+    {
+      "name": "tab_search",
+      "value": "搜索"
+    },
+    {
+      "name": "tab_library",
+      "value": "书架"
+    },
+    {
+      "name": "tab_mine",
+      "value": "我的"
+    },
+    {
+      "name": "action_more",
+      "value": "更多"
+    },
+    {
+      "name": "action_refresh",
+      "value": "刷新"
+    },
+    {
+      "name": "action_settings",
+      "value": "设置"
+    },
+    {
+      "name": "action_search",
+      "value": "搜索"
+    },
+    {
+      "name": "action_retry",
+      "value": "重试"
+    },
+    {
+      "name": "action_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "action_confirm",
+      "value": "确定"
+    },
+    {
+      "name": "action_close",
+      "value": "关闭"
+    },
+    {
+      "name": "action_clear",
+      "value": "清除"
+    },
+    {
+      "name": "action_ok",
+      "value": "好"
+    },
+    {
+      "name": "action_delete",
+      "value": "删除"
+    },
+    {
+      "name": "action_probe",
+      "value": "重新探测"
+    },
+    {
+      "name": "state_loading",
+      "value": "加载中…"
+    },
+    {
+      "name": "state_empty",
+      "value": "暂无内容"
+    },
+    {
+      "name": "state_error",
+      "value": "加载失败"
+    },
+    {
+      "name": "state_no_more",
+      "value": "没有更多了"
+    },
+    {
+      "name": "state_need_login",
+      "value": "请先登录"
+    },
+    {
+      "name": "state_pull_refresh",
+      "value": "下拉刷新"
+    },
+    {
+      "name": "home_topics",
+      "value": "专题"
+    },
+    {
+      "name": "home_top5",
+      "value": "日榜前五"
+    },
+    {
+      "name": "home_section_rec_comics",
+      "value": "漫画推荐"
+    },
+    {
+      "name": "home_section_rec_cartoons",
+      "value": "动画推荐"
+    },
+    {
+      "name": "home_section_rank_free",
+      "value": "免费周榜"
+    },
+    {
+      "name": "home_section_rank_charge",
+      "value": "收费周榜"
+    },
+    {
+      "name": "home_section_rank_cartoon",
+      "value": "动画周榜"
+    },
+    {
+      "name": "home_section_update_free",
+      "value": "免费更新"
+    },
+    {
+      "name": "home_section_update_charge",
+      "value": "收费更新"
+    },
+    {
+      "name": "home_section_default",
+      "value": "推荐"
+    },
+    {
+      "name": "home_section_rank",
+      "value": "排行榜"
+    },
+    {
+      "name": "home_section_update",
+      "value": "最近更新"
+    },
+    {
+      "name": "home_section_rec",
+      "value": "为你推荐"
+    },
+    {
+      "name": "rank_title",
+      "value": "排行榜"
+    },
+    {
+      "name": "rank_date_day",
+      "value": "日榜"
+    },
+    {
+      "name": "rank_date_week",
+      "value": "周榜"
+    },
+    {
+      "name": "rank_date_month",
+      "value": "月榜"
+    },
+    {
+      "name": "rank_audience_male",
+      "value": "少年"
+    },
+    {
+      "name": "rank_audience_female",
+      "value": "少女"
+    },
+    {
+      "name": "rank_empty",
+      "value": "该榜单暂时没有内容"
+    },
+    {
+      "name": "search_hint",
+      "value": "搜索漫画、作者"
+    },
+    {
+      "name": "search_history",
+      "value": "搜索历史"
+    },
+    {
+      "name": "search_history_clear",
+      "value": "清空"
+    },
+    {
+      "name": "search_result_title",
+      "value": "搜索结果"
+    },
+    {
+      "name": "search_browse_title",
+      "value": "分类浏览"
+    },
+    {
+      "name": "search_empty_query",
+      "value": "请输入关键词"
+    },
+    {
+      "name": "search_type_all",
+      "value": "综合"
+    },
+    {
+      "name": "search_type_name",
+      "value": "名称"
+    },
+    {
+      "name": "search_type_author",
+      "value": "作者"
+    },
+    {
+      "name": "search_count",
+      "value": "共 %d 部作品"
+    },
+    {
+      "name": "search_hot_tags",
+      "value": "热门题材"
+    },
+    {
+      "name": "detail_title",
+      "value": "漫画详情"
+    },
+    {
+      "name": "detail_section_brief",
+      "value": "简介"
+    },
+    {
+      "name": "detail_section_chapters",
+      "value": "章节"
+    },
+    {
+      "name": "detail_start_read",
+      "value": "开始阅读"
+    },
+    {
+      "name": "detail_continue_read",
+      "value": "继续阅读"
+    },
+    {
+      "name": "detail_collect",
+      "value": "订阅"
+    },
+    {
+      "name": "detail_collected",
+      "value": "已订阅"
+    },
+    {
+      "name": "detail_author",
+      "value": "作者"
+    },
+    {
+      "name": "detail_status_ongoing",
+      "value": "连载中"
+    },
+    {
+      "name": "detail_status_done",
+      "value": "已完结"
+    },
+    {
+      "name": "detail_popular",
+      "value": "人气"
+    },
+    {
+      "name": "detail_group_all",
+      "value": "全部"
+    },
+    {
+      "name": "detail_chapter_count",
+      "value": "共 %d 话"
+    },
+    {
+      "name": "detail_cover_failed",
+      "value": "封面缺失"
+    },
+    {
+      "name": "detail_unknown_author",
+      "value": "佚名"
+    },
+    {
+      "name": "detail_updated_at",
+      "value": "更新于 %s"
+    },
+    {
+      "name": "detail_no_chapter",
+      "value": "该分组暂时没有章节"
+    },
+    {
+      "name": "detail_last_chapter",
+      "value": "最新：%s"
+    },
+    {
+      "name": "reader_title",
+      "value": "阅读"
+    },
+    {
+      "name": "reader_mode_scroll",
+      "value": "竖排滚动"
+    },
+    {
+      "name": "reader_mode_page",
+      "value": "左滑翻页"
+    },
+    {
+      "name": "reader_mode_page_rtl",
+      "value": "右滑翻页"
+    },
+    {
+      "name": "reader_settings",
+      "value": "阅读设置"
+    },
+    {
+      "name": "reader_dl_title",
+      "value": "下载"
+    },
+    {
+      "name": "reader_dl_hint",
+      "value": "本话 / 全部 / 范围"
+    },
+    {
+      "name": "reader_prev_chapter",
+      "value": "上一话"
+    },
+    {
+      "name": "reader_next_chapter",
+      "value": "下一话"
+    },
+    {
+      "name": "reader_last_chapter",
+      "value": "已经是第一话"
+    },
+    {
+      "name": "reader_no_next_chapter",
+      "value": "已经是最后一话"
+    },
+    {
+      "name": "reader_loading_images",
+      "value": "正在加载图片…"
+    },
+    {
+      "name": "reader_failed",
+      "value": "本章节加载失败"
+    },
+    {
+      "name": "reader_chapter_list",
+      "value": "章节目录"
+    },
+    {
+      "name": "reader_page_of",
+      "value": "%d / %d"
+    },
+    {
+      "name": "reader_toggle_mode",
+      "value": "切换翻页方式"
+    },
+    {
+      "name": "reader_retry_image",
+      "value": "点击重试"
+    },
+    {
+      "name": "reader_dl_this",
+      "value": "下载本话"
+    },
+    {
+      "name": "reader_dl_all",
+      "value": "下载全部章节"
+    },
+    {
+      "name": "reader_dl_custom",
+      "value": "下载范围章节"
+    },
+    {
+      "name": "reader_dl_confirm",
+      "value": "开始下载"
+    },
+    {
+      "name": "reader_dl_from",
+      "value": "从"
+    },
+    {
+      "name": "reader_dl_to",
+      "value": "到"
+    },
+    {
+      "name": "settings_diag",
+      "value": "诊断"
+    },
+    {
+      "name": "sr_btn",
+      "value": "超分"
+    },
+    {
+      "name": "sr_title",
+      "value": "GPU 超分"
+    },
+    {
+      "name": "sr_scale",
+      "value": "超分倍率"
+    },
+    {
+      "name": "sr_range",
+      "value": "章节范围"
+    },
+    {
+      "name": "sr_range_all",
+      "value": "整本"
+    },
+    {
+      "name": "sr_range_one",
+      "value": "某章"
+    },
+    {
+      "name": "sr_range_span",
+      "value": "范围章节"
+    },
+    {
+      "name": "sr_range_from",
+      "value": "起始"
+    },
+    {
+      "name": "sr_range_to",
+      "value": "结束"
+    },
+    {
+      "name": "sr_start",
+      "value": "开始超分"
+    },
+    {
+      "name": "sr_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "sr_busy",
+      "value": "已有超分任务在进行中"
+    },
+    {
+      "name": "sr_started",
+      "value": "已加入超分队列"
+    },
+    {
+      "name": "sr_done",
+      "value": "超分完成"
+    },
+    {
+      "name": "sr_running",
+      "value": "超分中"
+    },
+    {
+      "name": "settings_log_switch",
+      "value": "日志记录"
+    },
+    {
+      "name": "settings_log_on",
+      "value": "日志记录已开启"
+    },
+    {
+      "name": "settings_log_off",
+      "value": "日志记录已关闭"
+    },
+    {
+      "name": "settings_log_off_hint",
+      "value": "请先开启「日志记录」再导出"
+    },
+    {
+      "name": "settings_export_log",
+      "value": "导出诊断日志"
+    },
+    {
+      "name": "settings_export_log_hint",
+      "value": "把设备信息、当前设置、阅读页图片状态与最近日志打包成文件（遇到问题时导出它，能帮助我们精确定位）"
+    },
+    {
+      "name": "reader_current",
+      "value": "当前"
+    },
+    {
+      "name": "reader_roasts",
+      "value": "本章吐槽"
+    },
+    {
+      "name": "comment_total",
+      "value": "共 %d 条"
+    },
+    {
+      "name": "comment_empty",
+      "value": "本话还没有人吐槽"
+    },
+    {
+      "name": "comment_failed",
+      "value": "吐槽加载失败"
+    },
+    {
+      "name": "comment_load_more",
+      "value": "加载更多"
+    },
+    {
+      "name": "comment_need_login",
+      "value": "登录后可以参与吐槽"
+    },
+    {
+      "name": "comment_proxy_hint",
+      "value": "该主机可能被本机网络拦断。到「我的 → 设置 → 网络代理」填上代理后重试。"
+    },
+    {
+      "name": "library_title",
+      "value": "书架"
+    },
+    {
+      "name": "library_tab_collect",
+      "value": "订阅"
+    },
+    {
+      "name": "library_tab_history",
+      "value": "历史"
+    },
+    {
+      "name": "library_tab_download",
+      "value": "下载"
+    },
+    {
+      "name": "library_empty_collect",
+      "value": "还没有订阅的漫画"
+    },
+    {
+      "name": "library_empty_history",
+      "value": "还没有阅读记录"
+    },
+    {
+      "name": "library_empty_download",
+      "value": "还没有下载的章节"
+    },
+    {
+      "name": "library_download_note",
+      "value": "下载的章节保存在本机，断网也能读"
+    },
+    {
+      "name": "library_history_clear",
+      "value": "清空历史"
+    },
+    {
+      "name": "library_history_clear_msg",
+      "value": "确定清空全部阅读记录吗？"
+    },
+    {
+      "name": "library_history_delete",
+      "value": "删除记录"
+    },
+    {
+      "name": "library_history_delete_msg",
+      "value": "删除后无法恢复，是否继续？"
+    },
+    {
+      "name": "library_local_note",
+      "value": "本地记录，不会上传"
+    },
+    {
+      "name": "library_need_login",
+      "value": "登录后可查看云端订阅"
+    },
+    {
+      "name": "export_btn",
+      "value": "导出"
+    },
+    {
+      "name": "export_title",
+      "value": "导出漫画"
+    },
+    {
+      "name": "export_unsupported",
+      "value": "不支持"
+    },
+    {
+      "name": "export_hint",
+      "value": "三种格式都会把整部漫画合并成一个文件，只需确认一次保存位置；若这本漫画有超分版，会额外导出一个 _sr 文件。RAR/CBR、7Z/CBZ7、MOBI 因系统没有对应的编码能力，无法导出。"
+    },
+    {
+      "name": "export_progress",
+      "value": "正在导出"
+    },
+    {
+      "name": "export_ask",
+      "value": "已在系统保存框里选好位置，确认后会直接写入。"
+    },
+    {
+      "name": "export_cancel",
+      "value": "取消导出"
+    },
+    {
+      "name": "export_done",
+      "value": "导出完成"
+    },
+    {
+      "name": "export_close",
+      "value": "完成"
+    },
+    {
+      "name": "export_done_hint",
+      "value": "文件已保存到刚才选择的位置，可在「文件管理」里查看。"
+    },
+    {
+      "name": "export_failed",
+      "value": "导出失败"
+    },
+    {
+      "name": "export_cancelled",
+      "value": "已取消"
+    },
+    {
+      "name": "export_retry",
+      "value": "换个格式重试"
+    },
+    {
+      "name": "reader_blank_btn",
+      "value": "双书"
+    },
+    {
+      "name": "reader_blank_on",
+      "value": "已在第一页前插入空白页"
+    },
+    {
+      "name": "reader_blank_off",
+      "value": "已取消空白页"
+    },
+    {
+      "name": "reader_spine_hide",
+      "value": "隐藏书脊阴影"
+    },
+    {
+      "name": "reader_spine_show",
+      "value": "显示书脊阴影"
+    },
+    {
+      "name": "reader_spine_hidden",
+      "value": "书脊阴影已隐藏"
+    },
+    {
+      "name": "reader_spine_shown",
+      "value": "书脊阴影已显示"
+    },
+    {
+      "name": "reader_next_not_downloaded",
+      "value": "下一话还没下载，联网后才能继续"
+    },
+    {
+      "name": "reader_end_hint",
+      "value": "本话看完啦，再滑一次进入下一话"
+    },
+    {
+      "name": "reader_chapters_unavailable",
+      "value": "章节列表还没取到，联网后重试"
+    },
+    {
+      "name": "dl_continue_read",
+      "value": "继续阅读"
+    },
+    {
+      "name": "dl_start_read",
+      "value": "开始阅读"
+    },
+    {
+      "name": "dl_last_read",
+      "value": "上次读到 %s · 第 %d 页"
+    },
+    {
+      "name": "dl_read_here",
+      "value": "读到第 %d 页"
+    },
+    {
+      "name": "dl_read_first",
+      "value": "从头开始"
+    },
+    {
+      "name": "mine_title",
+      "value": "我的"
+    },
+    {
+      "name": "mine_login_hint",
+      "value": "登录后可跨设备同步订阅"
+    },
+    {
+      "name": "mine_logged_in",
+      "value": "已登录"
+    },
+    {
+      "name": "mine_logout",
+      "value": "退出登录"
+    },
+    {
+      "name": "mine_guest",
+      "value": "未登录"
+    },
+    {
+      "name": "mine_logout_msg",
+      "value": "退出后本机将清除登录令牌，是否继续？"
+    },
+    {
+      "name": "mine_group_browse",
+      "value": "浏览"
+    },
+    {
+      "name": "mine_group_app",
+      "value": "应用"
+    },
+    {
+      "name": "mine_local_collect",
+      "value": "本地订阅"
+    },
+    {
+      "name": "mine_cloud_collect",
+      "value": "云端订阅"
+    },
+    {
+      "name": "mine_cloud_history",
+      "value": "云端历史"
+    },
+    {
+      "name": "browse_order",
+      "value": "排序"
+    },
+    {
+      "name": "browse_order_updated",
+      "value": "最近更新"
+    },
+    {
+      "name": "browse_order_popular",
+      "value": "最热"
+    },
+    {
+      "name": "browse_theme_all",
+      "value": "全部题材"
+    },
+    {
+      "name": "mine_version",
+      "value": "版本"
+    },
+    {
+      "name": "login_title",
+      "value": "登录"
+    },
+    {
+      "name": "login_account",
+      "value": "账号"
+    },
+    {
+      "name": "login_password",
+      "value": "密码"
+    },
+    {
+      "name": "login_submit",
+      "value": "登录"
+    },
+    {
+      "name": "login_processing",
+      "value": "登录中…"
+    },
+    {
+      "name": "login_empty",
+      "value": "请填写账号与密码"
+    },
+    {
+      "name": "login_success",
+      "value": "登录成功"
+    },
+    {
+      "name": "login_bad_credentials",
+      "value": "账号或密码不对"
+    },
+    {
+      "name": "login_failed",
+      "value": "登录失败，请稍后重试"
+    },
+    {
+      "name": "login_hint",
+      "value": "账号密码只用于向站点换取令牌，不会保存在本机。"
+    },
+    {
+      "name": "logout",
+      "value": "退出登录"
+    },
+    {
+      "name": "login_fingerprint",
+      "value": "站点拒绝了客户端的指纹（code 210）"
+    },
+    {
+      "name": "login_raw_response",
+      "value": "站点原始响应"
+    },
+    {
+      "name": "settings_title",
+      "value": "设置"
+    },
+    {
+      "name": "settings_appearance",
+      "value": "外观"
+    },
+    {
+      "name": "settings_theme",
+      "value": "主题"
+    },
+    {
+      "name": "settings_theme_desc",
+      "value": "改变后立即生效，无需重启"
+    },
+    {
+      "name": "settings_theme_system",
+      "value": "跟随系统"
+    },
+    {
+      "name": "settings_theme_light",
+      "value": "浅色"
+    },
+    {
+      "name": "settings_theme_dark",
+      "value": "深色"
+    },
+    {
+      "name": "settings_display_mode",
+      "value": "界面模式"
+    },
+    {
+      "name": "settings_display_auto",
+      "value": "自动"
+    },
+    {
+      "name": "settings_display_phone",
+      "value": "手机"
+    },
+    {
+      "name": "settings_display_pad",
+      "value": "平板"
+    },
+    {
+      "name": "settings_display_hint",
+      "value": "自动：屏幕够宽时用平板布局（平板、折叠屏展开、横屏放置），窄屏用手机布局。旋转设备即时切换，改完立即生效。"
+    },
+    {
+      "name": "settings_material",
+      "value": "沉浸光感"
+    },
+    {
+      "name": "settings_material_desc",
+      "value": "控制顶栏与页签的玻璃材质强度"
+    },
+    {
+      "name": "settings_material_auto",
+      "value": "跟随系统"
+    },
+    {
+      "name": "settings_material_strong",
+      "value": "强"
+    },
+    {
+      "name": "settings_material_balanced",
+      "value": "均衡"
+    },
+    {
+      "name": "settings_material_weak",
+      "value": "弱"
+    },
+    {
+      "name": "settings_material_off",
+      "value": "关闭"
+    },
+    {
+      "name": "settings_material_diag",
+      "value": "材质能力诊断"
+    },
+    {
+      "name": "settings_reader",
+      "value": "阅读"
+    },
+    {
+      "name": "settings_reader_desc",
+      "value": "阅读器的默认行为"
+    },
+    {
+      "name": "settings_reader_mode",
+      "value": "翻页方式"
+    },
+    {
+      "name": "settings_reader_mode_hint",
+      "value": "左滑翻页：向左滑动进入下一页（常见）；右滑翻页：向右滑动进入下一页（从右往左阅读的漫画）。两种都支持双指缩放与双击放大。"
+    },
+    {
+      "name": "settings_reader_gap",
+      "value": "图片间距"
+    },
+    {
+      "name": "settings_reader_gap_none",
+      "value": "无缝"
+    },
+    {
+      "name": "settings_image_quality",
+      "value": "图片清晰度"
+    },
+    {
+      "name": "settings_image_quality_desc",
+      "value": "站点按高度后缀给图，改错会拿到 403/404"
+    },
+    {
+      "name": "settings_image_quality_auto",
+      "value": "自动"
+    },
+    {
+      "name": "settings_about",
+      "value": "关于"
+    },
+    {
+      "name": "settings_about_desc",
+      "value": "拷贝homo 原生鸿蒙移植 · ArkTS / API 26"
+    },
+    {
+      "name": "settings_source",
+      "value": "接口状态"
+    },
+    {
+      "name": "settings_hosts",
+      "value": "可用接口主机"
+    },
+    {
+      "name": "settings_hosts_probe",
+      "value": "重新探测"
+    },
+    {
+      "name": "settings_hosts_probing",
+      "value": "探测中…"
+    },
+    {
+      "name": "settings_hosts_refresh",
+      "value": "刷新主机列表"
+    },
+    {
+      "name": "settings_device",
+      "value": "设备能力"
+    },
+    {
+      "name": "settings_diag_copy",
+      "value": "复制诊断信息"
+    },
+    {
+      "name": "settings_diag_copied",
+      "value": "已复制到剪贴板"
+    },
+    {
+      "name": "settings_network",
+      "value": "网络代理"
+    },
+    {
+      "name": "settings_proxy_label",
+      "value": "代理地址"
+    },
+    {
+      "name": "settings_proxy_ph",
+      "value": "如 127.0.0.1:7890，留空则跟随系统代理"
+    },
+    {
+      "name": "settings_proxy_hint",
+      "value": "漫画图片由系统图片加载器取，只有应用级代理能影响它 —— 直连图床常常几秒到几十秒一张，甚至一直转圈。评论接口只存在于 api.mangacopy.com，部分网络（含模拟器）直连该主机会在建连后立刻被重置，表现为「吐槽加载失败 / 网络错误 code=2300999」。此处留空时自动跟随系统（WLAN/全局）代理，系统也没配才是直连。"
+    },
+    {
+      "name": "settings_proxy_effective",
+      "value": "当前生效：%s"
+    },
+    {
+      "name": "settings_proxy_save",
+      "value": "保存"
+    },
+    {
+      "name": "settings_proxy_clear",
+      "value": "清空（跟随系统）"
+    },
+    {
+      "name": "settings_proxy_saved",
+      "value": "代理已保存"
+    },
+    {
+      "name": "settings_proxy_off",
+      "value": "已清空，跟随系统代理"
+    },
+    {
+      "name": "settings_proxy_bad",
+      "value": "地址无法识别"
+    },
+    {
+      "name": "settings_comment_test",
+      "value": "测试评论接口"
+    },
+    {
+      "name": "settings_comment_testing",
+      "value": "测试中…"
+    },
+    {
+      "name": "settings_comment_ok",
+      "value": "评论接口可用"
+    },
+    {
+      "name": "settings_comment_fail",
+      "value": "评论接口不可达"
+    },
+    {
+      "name": "settings_comment_host",
+      "value": "评论主机"
+    },
+    {
+      "name": "settings_data",
+      "value": "数据"
+    },
+    {
+      "name": "settings_clear_cache",
+      "value": "清除缓存"
+    },
+    {
+      "name": "settings_clear_cache_done",
+      "value": "缓存已清除"
+    },
+    {
+      "name": "settings_clear_history_kept",
+      "value": "历史已清空，阅读进度已保留"
+    },
+    {
+      "name": "settings_clear_mhg_cache",
+      "value": "清除其他图源图片缓存"
+    },
+    {
+      "name": "settings_clear_mhg_done",
+      "value": "其他图源图片缓存已清空"
+    },
+    {
+      "name": "settings_filter",
+      "value": "内容过滤"
+    },
+    {
+      "name": "settings_filter_level",
+      "value": "屏蔽强度"
+    },
+    {
+      "name": "settings_filter_standard",
+      "value": "标准"
+    },
+    {
+      "name": "settings_filter_strict",
+      "value": "严格"
+    },
+    {
+      "name": "settings_filter_hint_standard",
+      "value": "标准：屏蔽站点的「裸露級 / 情色級」作品。依据站点分级字段与成人标签判断，一般向作品不受影响。"
+    },
+    {
+      "name": "settings_filter_hint_strict",
+      "value": "严格：连「擦邊級」一起屏蔽。部分正常连载（例如擦边题材的恋爱喜剧）会一并看不到。"
+    },
+    {
+      "name": "settings_filter_clear",
+      "value": "清除已屏蔽记录"
+    },
+    {
+      "name": "settings_filter_cleared",
+      "value": "已清除屏蔽记录"
+    },
+    {
+      "name": "filter_blocked_title",
+      "value": "该内容已被内容过滤屏蔽"
+    },
+    {
+      "name": "filter_blocked_reason",
+      "value": "站点把这件作品标为成人级，按当前内容过滤设置不予展示。"
+    },
+    {
+      "name": "filter_blocked_hint",
+      "value": "该作品已记录，之后不会再出现在列表与本地书架中。"
+    },
+    {
+      "name": "filter_blocked_query",
+      "value": "这个搜索词属于成人内容，而站点对这类搜索结果不返回任何题材/角色标签，无法逐条判断，因此整个查询不予展示。可在「设置 → 内容过滤」里调整。"
+    },
+    {
+      "name": "net_hint",
+      "value": "连不上服务器。请检查网络后重试。"
+    },
+    {
+      "name": "net_failed_with_status",
+      "value": "接口返回 %d"
+    },
+    {
+      "name": "net_no_response",
+      "value": "没有拿到任何响应（网络层失败）"
+    },
+    {
+      "name": "net_http_status",
+      "value": "HTTP %d"
+    },
+    {
+      "name": "net_not_json",
+      "value": "服务器返回的不是接口数据（可能正在维护）"
+    },
+    {
+      "name": "net_all_hosts_failed",
+      "value": "所有接口主机都不可用"
+    },
+    {
+      "name": "net_detail_hosts",
+      "value": "已尝试 %d 台主机"
+    },
+    {
+      "name": "action_save",
+      "value": "保存"
+    },
+    {
+      "name": "reader_save",
+      "value": "保存"
+    },
+    {
+      "name": "reader_save_page",
+      "value": "已保存到相册"
+    },
+    {
+      "name": "reader_save_left",
+      "value": "保存左页"
+    },
+    {
+      "name": "reader_save_right",
+      "value": "保存右页"
+    },
+    {
+      "name": "reader_save_merge",
+      "value": "合并两页保存"
+    },
+    {
+      "name": "reader_save_spread_title",
+      "value": "保存这两页"
+    },
+    {
+      "name": "reader_saving",
+      "value": "正在保存…"
+    },
+    {
+      "name": "bm_tab",
+      "value": "书签"
+    },
+    {
+      "name": "bm_btn",
+      "value": "书签"
+    },
+    {
+      "name": "bm_add_title",
+      "value": "插入书签"
+    },
+    {
+      "name": "bm_edit_title",
+      "value": "编辑书签"
+    },
+    {
+      "name": "bm_note_hint",
+      "value": "记一下这个场景（可留空）"
+    },
+    {
+      "name": "bm_delete",
+      "value": "删除书签"
+    },
+    {
+      "name": "bm_saved",
+      "value": "已插入书签"
+    },
+    {
+      "name": "bm_deleted",
+      "value": "书签已删除"
+    },
+    {
+      "name": "bm_empty",
+      "value": "看到喜欢的画面时，点阅读页的「书签」记下来"
+    },
+    {
+      "name": "bm_no_note",
+      "value": "无备注"
+    },
+    {
+      "name": "bm_here",
+      "value": "第 %d 页"
+    },
+    {
+      "name": "bm_note_line",
+      "value": "第 %d 页 · %s"
+    },
+    {
+      "name": "library_tab_bookmark",
+      "value": "书签"
+    },
+    {
+      "name": "library_empty_bookmark",
+      "value": "还没有书签"
+    },
+    {
+      "name": "library_expand_col",
+      "value": "展开这一栏"
+    },
+    {
+      "name": "library_collapse_col",
+      "value": "返回三栏"
+    },
+    {
+      "name": "dl_online",
+      "value": "在线页面"
+    },
+    {
+      "name": "dl_dl_missing",
+      "value": "下载未下载"
+    },
+    {
+      "name": "dl_dl_all",
+      "value": "下载全部"
+    },
+    {
+      "name": "dl_resume_all",
+      "value": "全部继续"
+    },
+    {
+      "name": "dl_loading_online",
+      "value": "正在获取在线章节…"
+    },
+    {
+      "name": "dl_online_failed",
+      "value": "在线章节取不到，联网后重试"
+    },
+    {
+      "name": "dl_multi_hint",
+      "value": "长按章节可多选删除"
+    },
+    {
+      "name": "dl_selected",
+      "value": "已选 %d 话"
+    },
+    {
+      "name": "dl_select_all",
+      "value": "全选"
+    },
+    {
+      "name": "dl_select_none",
+      "value": "取消全选"
+    },
+    {
+      "name": "dl_select_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "dl_delete_btn",
+      "value": "删除"
+    },
+    {
+      "name": "dl_delete_selected_msg",
+      "value": "删除选中的 %d 话下载？本地文件会一并删掉。"
+    },
+    {
+      "name": "dl_deleted",
+      "value": "已删除 %d 话"
+    },
+    {
+      "name": "dl_not_downloaded",
+      "value": "这一话还没下载"
+    },
+    {
+      "name": "dl_tap_to_download",
+      "value": "已加入下载队列"
+    },
+    {
+      "name": "follow_btn",
+      "value": "追更"
+    },
+    {
+      "name": "follow_on",
+      "value": "追更中"
+    },
+    {
+      "name": "follow_on_toast",
+      "value": "已开启追更，有更新会提醒"
+    },
+    {
+      "name": "follow_off_toast",
+      "value": "已取消追更"
+    },
+    {
+      "name": "follow_new",
+      "value": "更新 %d 话"
+    },
+    {
+      "name": "follow_new_short",
+      "value": "+%d"
+    },
+    {
+      "name": "follow_total",
+      "value": "追更 %d 部 · %d 话待看"
+    },
+    {
+      "name": "follow_need_collect",
+      "value": "先订阅才能追更"
+    },
+    {
+      "name": "common_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "common_confirm",
+      "value": "确定"
+    },
+    {
+      "name": "common_yes",
+      "value": "是"
+    },
+    {
+      "name": "common_no",
+      "value": "否"
+    },
+    {
+      "name": "search_src_copy",
+      "value": "拷贝"
+    },
+    {
+      "name": "search_src_mhg",
+      "value": "其他图源"
+    },
+    {
+      "name": "search_src_mhg_note",
+      "value": "其他图源按站内搜索出结果，不分页"
+    },
+    {
+      "name": "mhg_loading",
+      "value": "正在解析章节页…"
+    },
+    {
+      "name": "mhg_order_smart",
+      "value": "智能排序"
+    },
+    {
+      "name": "mhg_order_site_desc",
+      "value": "网站顺序·新→旧"
+    },
+    {
+      "name": "mhg_order_site_asc",
+      "value": "网站顺序·旧→新"
+    },
+    {
+      "name": "mhg_order_title",
+      "value": "章节排序"
+    },
+    {
+      "name": "library_pad_back",
+      "value": "返回三栏"
+    },
+    {
+      "name": "library_pad_focus",
+      "value": "放大"
+    },
+    {
+      "name": "library_import_url",
+      "value": "导入链接"
+    },
+    {
+      "name": "reader_jump_hint",
+      "value": "拖动跳到指定页"
+    }
+  ]
+}

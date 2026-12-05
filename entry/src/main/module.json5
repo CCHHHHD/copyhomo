@@ -1,0 +1,96 @@
+{
+  "module": {
+    "name": "entry",
+    "type": "entry",
+    // ★ 只声明真机形态：移植目标就是手机/平板。
+    //   多写 "2in1" 会让编译器按 PC 的能力集校验，沉浸式窗口接口在 2in1 上不存在
+    //   → 白送一条 `This API is unavailable to 2in1.` WARN。
+    "deviceTypes": [
+      "phone",
+      "tablet"
+    ],
+    "deliveryWithInstall": true,
+    "installationFree": false,
+    "description": "$string:module_desc",
+    "mainElement": "EntryAbility",
+    // ★ 页面路由表：漏了这一行 → windowStage.loadContent 直接失败
+    //   （"JsWindowStage load content end, ret=1003"），界面全白且 build 阶段不报任何错。
+    //   必须与 resources/base/profile/main_pages.json 成对出现。
+    "pages": "$profile:main_pages",
+    "abilities": [
+      {
+        "name": "EntryAbility",
+        "srcEntry": "./ets/entryability/EntryAbility.ets",
+        "description": "$string:ability_desc",
+        "icon": "$media:app_icon",
+        "label": "$string:app_name",
+        "startWindowIcon": "$media:startIcon",
+        "startWindowBackground": "$color:start_window_background",
+        "exported": true,
+        "skills": [
+          {
+            "entities": [
+              "entity.system.home"
+            ],
+            "actions": [
+              "ohos.want.action.home"
+            ]
+          }
+        ],
+        "launchType": "singleton",
+        // ★ 平板模式的横竖屏切换（首页/排行/搜索/书架的多栏布局）依赖窗口
+        //   随设备放置方向实时旋转。必须用 **auto_rotation_unspecified**：
+        //   - 不带 suffix 的 `auto_rotation` 虽然也会跟随传感器，但它
+        //     **不受控制中心"旋转锁定"开关的控制** —— 系统锁竖屏后应用照样转（bug）；
+        //   - `auto_rotation_unspecified` 既支持自动旋转、又受旋转锁定开关控制：
+        //     锁定开 = 固定当前方向不跟随传感器；锁定关 = 正常跟随（官方文档
+        //     《窗口旋转》：该类型"既支持自动旋转，又受控制中心旋转锁定控制"）。
+        //   可旋转方向由系统按产品形态判定（直板机 3 向 / 平板 4 向）。
+        //   界面本身在 windowSizeChange 上实时重排，旋转动画由系统负责。
+        "orientation": "auto_rotation_unspecified",
+        // preferMultiWindowOrientation 是 **abilities[] 级**字段
+        // （与 priority/isolationProcess/process 并列；放到 module 级会报
+        //  `must match "then" schema` 直接构建失败）。
+        // 取值：default / portrait / landscape / landscape_auto。
+        // 阅读器横屏看跨页图时需要窗口可旋转。
+        "preferMultiWindowOrientation": "portrait",
+        // ★ 长时任务：超分整章要几分钟~几十分钟，切后台后不给系统一个"我在干活"的
+        //   声明就会被冻结/杀掉。dataTransfer 对应"数据传输"，是长时任务里唯一
+        //   允许"边跑边报进度"的档位（系统会挂一条常驻通知，见 SrNotify）。
+        //   声明权限 KEEP_BACKGROUND_RUNNING（system_grant，装机即生效，不弹窗）。
+        "backgroundModes": [
+          "dataTransfer"
+        ]
+      }
+    ],
+    "extensionAbilities": [
+      {
+        "name": "EntryBackupAbility",
+        "type": "backup",
+        "srcEntry": "./ets/entrybackupability/EntryBackupAbility.ets"
+      }
+    ],
+    "requestPermissions": [
+      {
+        "name": "ohos.permission.INTERNET"
+      },
+      {
+        "name": "ohos.permission.GET_NETWORK_INFO"
+      },
+      {
+        // 长时任务（backgroundModes=dataTransfer）必需；system_grant + normal，
+        // 只需声明，用户不需要点授权。
+        "name": "ohos.permission.KEEP_BACKGROUND_RUNNING"
+      }
+    ],
+    // 系统沉浸光感（uiMaterial）应用级开关。
+    // "enable" = 允许应用主动使用材质；组件级主动设置本不需此配置，
+    // 但显式打开可让系统对 Dialog/Toast/Select 等默认材质也生效。
+    "metadata": [
+      {
+        "name": "ohos.arkui.UIMaterial.state",
+        "value": "enable"
+      }
+    ]
+  }
+}

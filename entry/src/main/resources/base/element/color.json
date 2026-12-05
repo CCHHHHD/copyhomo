@@ -1,0 +1,31 @@
+{
+  "color": [
+    { "name": "start_window_background", "value": "#FFF4F5F7" },
+    { "name": "page_background", "value": "#FFF4F5F7" },
+    { "name": "surface_card", "value": "#FFFFFFFF" },
+    { "name": "surface_card_pressed", "value": "#FFE9EBEF" },
+    { "name": "brand_primary", "value": "#FFE85A7A" },
+    { "name": "brand_primary_dim", "value": "#FFFDEDF1" },
+    { "name": "on_brand", "value": "#FFFFFFFF" },
+    { "name": "text_primary", "value": "#FF1A1A1A" },
+    { "name": "text_secondary", "value": "#FF8A8F99" },
+    { "name": "text_tertiary", "value": "#FFB0B5BF" },
+    { "name": "divider_color", "value": "#1A000000" },
+    { "name": "hds_title_bar_scrolled_bg", "value": "#E6F4F5F7" },
+    { "name": "glass_fallback", "value": "#B3FFFFFF" },
+    { "name": "glass_tint", "value": "#1FFFFFFF" },
+    { "name": "seg_active_bg", "value": "#99FFFFFF" },
+    { "name": "glass_border", "value": "#33FFFFFF" },
+    { "name": "glass_shadow", "value": "#14000000" },
+    { "name": "tab_bar_fallback_bg", "value": "#F2FFFFFF" },
+    { "name": "tag_bg", "value": "#FFF0F1F4" },
+    { "name": "skeleton", "value": "#FFE8EAEE" },
+    { "name": "overlay_scrim", "value": "#66000000" },
+    { "name": "rating_star", "value": "#FFF5A623" },
+    { "name": "danger", "value": "#FFE5484D" },
+    { "name": "success", "value": "#FF2FA36B" },
+    { "name": "reader_background", "value": "#FFEDEEF2" },
+    { "name": "fade_card_clear", "value": "#00FFFFFF" },
+    { "name": "fade_page_clear", "value": "#00F4F5F7" }
+  ]
+}

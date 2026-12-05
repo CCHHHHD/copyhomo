@@ -1,0 +1,17 @@
+{
+  "modelVersion": "6.26.4",
+  "dependencies": {},
+  "execution": {
+    /* "daemon": true */
+    /* "incremental": true */
+  },
+  "logging": {
+    /* "level": "info" */
+  },
+  "debugging": {
+    /* "stacktrace": false */
+  },
+  "nodeOptions": {
+    /* "maxOldSpaceSize": 8192 */
+  }
+}

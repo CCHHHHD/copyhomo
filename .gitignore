@@ -1,0 +1,17 @@
+# 构建产物与本地缓存（不入库）
+/build/
+/entry/build/
+/entry/.cxx/
+/.hvigor/
+/oh_modules/
+/entry/oh_modules/
+local.properties
+
+# 本地产物
+*.hap
+*.app
+
+# 本地调研材料 / 截图 / 日志（原工程规则：调研材料不随工程发布）
+/.workbuddy/
+/screenshots/
+*.log

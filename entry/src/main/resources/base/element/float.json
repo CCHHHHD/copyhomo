@@ -1,0 +1,20 @@
+{
+  "float": [
+    {
+      "name": "title_bar_height",
+      "value": "56vp"
+    },
+    {
+      "name": "bottom_tab_height",
+      "value": "56vp"
+    },
+    {
+      "name": "radius_card",
+      "value": "16vp"
+    },
+    {
+      "name": "radius_glass",
+      "value": "20vp"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "modelVersion": "6.26.4",
+  "name": "copymanga-harmony",
+  "version": "1.3.6",
+  "description": "拷贝homo 原生鸿蒙移植（ArkTS / HarmonyOS API 26 / HDS 沉浸光感）",
+  "dependencies": {},
+  "devDependencies": {}
+}
