@@ -12,6 +12,7 @@ import { LoginPage } from '../screens/LoginPage';
 import { DownloadChaptersPage } from '../screens/DownloadChaptersPage';
 import { MhgWebHost } from '../components/MhgWebHost';
 import { MhgBridge } from '../logic/MhgBridge';
+import { RotateHintButton } from '../components/RotateHint';
 import { Follow } from '../state/Follow';
 import { HdsBars, TabsGlassFallback } from '../common/HdsBars';
 import { SystemMaterial, MaterialTier } from '../common/SystemMaterial';
@@ -229,6 +230,9 @@ struct Index {
         }
       })
       }
+      // 手动旋转按钮：直接挂在根 Stack 下（不是自定义组件内部），
+      // 否则 .position 会以组件为参照系，右下角定位会偏。
+      RotateHintButton()
       .width('100%')
       .height('100%')
     }

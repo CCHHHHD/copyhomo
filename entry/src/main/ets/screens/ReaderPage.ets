@@ -23,6 +23,7 @@ import { BookmarkSheet } from '../components/BookmarkDialog';
 import { ContentFilter } from '../logic/ContentFilter';
 import { Album, AlbumResult } from '../logic/Album';
 import { Diagnostics } from '../common/Diagnostics';
+import { RotateHintButton } from '../components/RotateHint';
 
 const TAG: string = 'Reader';
 
@@ -3382,6 +3383,10 @@ export struct ReaderPage {
           //   而顶栏/底栏按钮自己的 onClick 优先级更高，会先被识别并独占这次触摸。
           .hitTestBehavior(HitTestMode.Transparent)
         }
+
+        // 手动旋转按钮：阅读页也需要（横屏双页时常被旋转锁定挡住）。
+        // 直接挂根 Stack，.position 才以整页为参照系。
+        RotateHintButton()
       }
       .width('100%')
       .height('100%')

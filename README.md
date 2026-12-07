@@ -17,6 +17,7 @@ HarmonyOS 原生漫画阅读客户端，基于 point258/copyhomo 继续开发。
 - 后台下载、断点续传、全部继续、章节管理，可导出 CBZ / PDF / EPUB
 - UI 优化：排行榜自适应列数、追更 / 历史 / 下载三栏布局
 - 订阅支持导入链接；清除历史不再删除阅读进度；下载进度显示修正与失败重试
+- 手动旋转按钮：系统旋转锁定时横过来手机，点一下右下角按钮转到实际握持侧
 - 新增一个其他图源
 
 ## 来源
@@ -27,4 +28,4 @@ HarmonyOS 原生漫画阅读客户端，基于 point258/copyhomo 继续开发。
 
 ## 下载
 
-[1.3.6 发行版（未签名 HAP）](https://github.com/CCHHHHD/copyhomo/releases/tag/v1.3.6)
+[1.3.7 发行版（未签名 HAP）](https://github.com/CCHHHHD/copyhomo/releases/tag/v1.3.7)

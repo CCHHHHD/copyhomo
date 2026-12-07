@@ -1363,6 +1363,10 @@
     {
       "name": "reader_jump_hint",
       "value": "拖动跳到指定页"
+    },
+    {
+      "name": "rotate_screen",
+      "value": "旋转屏幕"
     }
   ]
 }

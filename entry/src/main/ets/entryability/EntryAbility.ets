@@ -11,6 +11,7 @@ import { Downloads } from '../state/Downloads';
 import { Follow } from '../state/Follow';
 import { Bookmarks } from '../state/Bookmarks';
 import { SrEngine } from '../common/SrEngine';
+import { RotateHintController } from '../components/RotateHint';
 
 const TAG: string = 'EntryAbility';
 
@@ -98,6 +99,10 @@ export default class EntryAbility extends UIAbility {
   }
 
   onForeground(): void {
+    // ★ 手动旋转按钮：回前台才注册重力采样，切后台必注销（文档 §1 硬要求）。
+    //   应用级启停而非页面级 —— 阅读页没有可靠的 onHidden，且两个页面各建一套
+    //   会同时跑两份传感器、互相抢方向（见 components/RotateHint.ets）。
+    RotateHintController.start();
     // ★ v9.1：前后台要能在日志里分开 —— 后台 CPU 会被系统限流，超分的"卡"与"慢"会明显放大
     SrEngine.setForeground(true);
     // 把"回到前台"这个消息传给阅读页：切后台/回前台时图片框架会重建渲染节点，
@@ -112,6 +117,8 @@ export default class EntryAbility extends UIAbility {
   }
 
   onBackground(): void {
+    // 应用进后台：注销重力监听 + 收起按钮，不持续采样耗电。
+    RotateHintController.stop();
     // preferences 每次 put 都已 flushSync，这里没有额外要落盘的东西
     // ★ v9.1：只登记"已经到后台"，超分照跑（长时任务保证不被杀），但速度会被系统压下来
     SrEngine.setForeground(false);
