@@ -228,7 +228,13 @@ export struct ComicDetailPage {
 
   /** 继续阅读：定位到上次那一话，没有就从头开始 */
   private continueRead(): void {
-    const l: LocalRecord | undefined = this.local;
+    // ★ 必须现读现取，不能用 `this.local`：详情页组件在「进阅读 → 返回」时是被
+    //   NavPathStack 复用、`aboutToAppear` 不再触发，`this.local` 还是进阅读前的旧值
+    //   （甚至 undefined = "开始阅读"）。拿旧 chapterUuid 去开话，阅读页 load() 里
+    //   `rec.chapterUuid !== param.chapterUuid` → start=0 → saveProgress 把刚读到的
+    //   新进度覆盖掉。这里直接重新读盘，保证跳转目标永远是最新进度。
+    const l: LocalRecord | undefined = LocalLibrary.progressOf(this.param.pathWord);
+    Logger.i(TAG, `继续阅读（现读进度）：${this.param.pathWord} → ${l !== undefined ? l.chapterName + ' P' + l.page : '无进度，从头开始'}`);
     if (l !== undefined && l.chapterUuid.length > 0) {
       const p: ReaderParam = new ReaderParam();
       p.pathWord = this.param.pathWord;
@@ -652,6 +658,13 @@ export struct ComicDetailPage {
       : (this.detail !== undefined && this.detail.name.length > 0 ? this.detail.name : this.param.name),
       this.materialTier, true))
     .bindToScrollable([this.scroller])
+    // ★ 从阅读页 pop 回来时本组件被 NavPathStack 复用、`aboutToAppear` 不会再跑，
+    //   `this.local` 还是进阅读前的旧值 → 按钮文案停留在"开始阅读"（或旧进度的
+    //   "继续阅读"）。每次页面重新露出来都现读一次进度，让按钮状态跟上真实进度。
+    //   （进度页码变化不会 bump APP_HISTORY——它是 history.length，所以版本键用不上。）
+    .onShown(() => {
+      this.local = LocalLibrary.progressOf(this.param.pathWord);
+    })
   }
 }
 
