@@ -567,6 +567,11 @@ export struct ReaderPage {
   private warmAt: number = -1;
 
   aboutToAppear(): void {
+    // ★ 进入阅读页即隐藏系统状态栏（时钟/电量/信号）与导航条：
+    //   本工程全局走全屏布局 + 透明栏底色，光靠透明底色图标仍会压在漫画顶部。
+    //   必须先冻结 insets 再隐藏，避免 avoidArea 归零引起工具栏布局跳动。
+    ImmersiveWindow.setSuppressInsetSync(true);
+    ImmersiveWindow.setBarsHidden(true);
     this.mode = AppSettings.readerMode();
     this.gap = AppSettings.readerGap();
     // 横屏双页的两个版式开关（落盘记住，见 AppSettings.KEY_BLANK_HEAD / KEY_SPINE_SHADOW）
@@ -586,6 +591,11 @@ export struct ReaderPage {
 
   aboutToDisappear(): void {
     this.destroyed = true;
+    // ★ 离开阅读页恢复系统状态栏/导航条：否则回到书架、设置等页面顶部时钟电量没了，
+    //   且那些页面的 topInset 还是靠 avoidArea 让位。先显示栏再解冻，重算一次 insets。
+    ImmersiveWindow.setBarsHidden(false);
+    ImmersiveWindow.setSuppressInsetSync(false);
+    ImmersiveWindow.resyncInsets();
     // ★ 交存现场：用户"看到转圈 → 退出阅读页 → 去设置导出"是标准路径，
     //   关闭时若把快照抹掉，导出的报告永远是"未打开阅读页"。
     Diagnostics.keepReaderSnapshot(this.snapshotImages());
@@ -834,6 +844,12 @@ export struct ReaderPage {
    *   延后 1.5 秒再查：先让框架把手上的活干完，免得把正常加载误判成卡住。
    */
   private onFgTick(): void {
+    // ★ 系统切后台/回前台时可能自行恢复状态栏，这里幂等重压一次隐藏（内部有守卫，
+    //   已隐藏时是空操作）。放在 state 早退之前，保证 loading/_error 态也不会露出时钟电量。
+    //   组件已销毁（用户已退出阅读页）时不能压 —— 否则把刚恢复的状态栏又藏了。
+    if (!this.destroyed) {
+      ImmersiveWindow.setBarsHidden(true);
+    }
     if (this.destroyed || this.state !== 2) {
       return;
     }
@@ -3409,6 +3425,8 @@ export struct ReaderPage {
     // `goChapter()` 走 replacePath 复用同一个组件实例，`aboutToAppear` 未必再触发；
     // 每次这一页重新露出来时比对话次，不一致才重新拉图。
     .onShown(() => {
+      // 复用实例换章节 / 从遮挡页返回也会触发，幂等重压隐藏状态栏（内部有守卫）
+      ImmersiveWindow.setBarsHidden(true);
       if (this.loadedUuid !== this.param.chapterUuid) {
         this.load();
       }

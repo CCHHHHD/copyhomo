@@ -23,6 +23,8 @@ export class ImmersiveWindow {
   private static lastDark: boolean = false;
   private static suppress: boolean = false;
   private static inited: boolean = false;
+  /** 系统栏当前是否已被隐藏（幂等守卫：onShown / 回前台会重复请求） */
+  private static barsHidden: boolean = false;
 
   /** AppStorage key：顶部系统避让区高度（vp） */
   static readonly KEY_TOP: string = 'sysTopInsetVp';
@@ -86,13 +88,57 @@ export class ImmersiveWindow {
     } as window.SystemBarProperties);
   }
 
-  /** 阅读器全屏：隐藏系统栏 */
+  /**
+   * 阅读器全屏：真正隐藏 / 恢复系统状态栏（时钟、电量、信号）与导航条。
+   *
+   * ★ 关键区别：`setTransparentBars()` / `setSystemBar()` 只是把栏的**底色**设成透明，
+   *   时钟、电量这些**前景图标照样画在画面上** —— 这正是漫画顶部被遮挡的根因。
+   *   要连图标一起收起，必须走 `setWindowSystemBarEnable`，传空数组 = 全部隐藏，
+   *   传 `['status', 'navigation']` = 恢复显示。
+   *
+   * - 该 API 只在窗口处于全屏布局时生效：`init()` 已调用 `setWindowLayoutFullScreen(true)`。
+   * - 2in1 上系统栏 API 不可用（会同步抛错），沿用 `systemBarSupported()` 门卫。
+   * - `onShown` / 回前台会重复调用，用 `barsHidden` 做幂等守卫，避免反复下发。
+   * - 隐藏/恢复瞬间 avoidArea 会抖动，阅读页配合 `setSuppressInsetSync` 冻结 insets。
+   */
   static setBarsHidden(hidden: boolean): void {
-    if (hidden) {
-      ImmersiveWindow.setSystemBar({
-        statusBarColor: '#00000000',
-        navigationBarColor: '#00000000'
-      } as window.SystemBarProperties);
+    if (!ImmersiveWindow.systemBarSupported()) {
+      return;
+    }
+    if (ImmersiveWindow.barsHidden === hidden) {
+      return;
+    }
+    ImmersiveWindow.barsHidden = hidden;
+    const names: Array<'status' | 'navigation'> = hidden ? [] : ['status', 'navigation'];
+    ImmersiveWindow.setBarsEnabled(names);
+    if (!hidden) {
+      // 恢复显示后重新落一次透明底色 + 前景反色，避免被隐藏期间的系统默认值覆盖
+      ImmersiveWindow.setTransparentBars();
+      ImmersiveWindow.applyBarContentColor(ImmersiveWindow.lastDark);
+    }
+  }
+
+  private static setBarsEnabled(names: Array<'status' | 'navigation'>): void {
+    const w: window.Window | undefined = ImmersiveWindow.win;
+    if (w === undefined) {
+      return;
+    }
+    try {
+      // ★ 同 setSystemBar：只写 .catch() 挡不住同步抛错，外层必须再包一层 try/catch。
+      w.setWindowSystemBarEnable(names).catch((err: Error) => {
+        Logger.w(TAG, `setWindowSystemBarEnable 失败：${Logger.errText(err as ESObject)}`);
+      });
+    } catch (err) {
+      Logger.w(TAG, `setWindowSystemBarEnable 抛出：${Logger.errText(err as ESObject)}`);
+    }
+  }
+
+  /** 退出阅读页后重新按当前 avoidArea 计算一次 insets（解除冻结后调用） */
+  static resyncInsets(): void {
+    const w: window.Window | undefined = ImmersiveWindow.win;
+    if (w !== undefined) {
+      ImmersiveWindow.syncInsets(w);
+      ImmersiveWindow.syncSizeFromDisplay();
     }
   }
 
