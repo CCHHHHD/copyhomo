@@ -30,4 +30,4 @@ HarmonyOS 原生漫画阅读客户端，基于 point258/copyhomo 继续开发。
 
 ## 下载
 
-[1.3.9 发行版（未签名 HAP）](https://github.com/CCHHHHD/copyhomo/releases/tag/v1.3.9)
+[1.3.8（未签名 HAP）](https://github.com/CCHHHHD/copyhomo/releases/tag/v1.3.8)
