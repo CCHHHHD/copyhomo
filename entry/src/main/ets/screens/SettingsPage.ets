@@ -117,10 +117,13 @@ export struct SettingsPage {
         this.exporting = false;
         return;
       }
-      const f: fileIo.File = fileIo.openSync(uris[0],
+      const f: fileIo.File = await fileIo.open(uris[0],
         fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE | fileIo.OpenMode.TRUNC);
-      fileIo.writeSync(f.fd, text);
-      fileIo.closeSync(f);
+      try {
+        await fileIo.write(f.fd, text);
+      } finally {
+        await fileIo.close(f);
+      }
       Logger.i(TAG, `诊断日志已导出：${text.length} 字符 → ${uris[0]}`);
       promptAction.showToast({
         message: `日志已导出（${Math.ceil(text.length / 1024)} KB）`,

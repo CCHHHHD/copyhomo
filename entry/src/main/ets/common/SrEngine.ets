@@ -959,7 +959,7 @@ export class SrEngine {
     let pm: image.PixelMap | undefined = undefined;
     let outPm: image.PixelMap | undefined = undefined;
     try {
-      f = fileIo.openSync(srcPath, fileIo.OpenMode.READ_ONLY);
+      f = await fileIo.open(srcPath, fileIo.OpenMode.READ_ONLY);
       const imgSrc: image.ImageSource = image.createImageSource(f.fd);
       src = imgSrc;
       const info: image.ImageInfo = await imgSrc.getImageInfo();
@@ -1106,7 +1106,7 @@ export class SrEngine {
         src.release();
       }
       if (f !== undefined) {
-        fileIo.closeSync(f);
+        await fileIo.close(f);
       }
     }
     out.costMs = Date.now() - t0;
