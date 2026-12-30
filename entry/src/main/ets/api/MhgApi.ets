@@ -1896,12 +1896,20 @@ export class Mhg {
         Logger.i(TAG, `补抓第 ${index + 1} 页成功：${r.body} 字节`);
         // 顺手补一份标准名，让"缺页"这个状态也一起消失（下次打开不必再补）
         const plain: string = `${dir}/${index}.jpg`;
+        // 复制完成后再替换，避免阅读器巡检把写到一半的文件当成完整页。
+        const tmp: string = file + '.tmp';
         try {
           // 无条件覆盖：旧的标准名可能是升级前留下的**截断文件**
           //（`looksImage` 只看文件头，会把它当好的），不覆盖下次还会裂
-          fileIo.copyFileSync(file, plain);
+          await fileIo.copyFile(file, tmp);
+          await fileIo.rename(tmp, plain);
         } catch (err) {
           // 复制失败不影响本次显示（换名那份已经能读了）
+          try {
+            await fileIo.unlink(tmp);
+          } catch (cleanupErr) {
+            // 临时文件可能尚未创建
+          }
         }
         Mhg.dropOld(dir, index, file);
         return `file://${file}`;

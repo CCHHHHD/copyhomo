@@ -228,12 +228,12 @@ export class Album {
       packer = image.createImagePacker();
       const pOpt: image.PackingOption = { format: 'image/jpeg', quality: 96 } as image.PackingOption;
       const jpg: ArrayBuffer = await packer.packToData(outPm, pOpt);
-      const f = fileIo.openSync(outPath,
+      const f: fileIo.File = await fileIo.open(outPath,
         fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE | fileIo.OpenMode.TRUNC);
       try {
-        fileIo.writeSync(f.fd, jpg);
+        await fileIo.write(f.fd, jpg);
       } finally {
-        fileIo.closeSync(f);
+        await fileIo.close(f);
       }
       Logger.i(TAG, `双页合并：${wA}x${hA} + ${wB}x${hB} → ${W}x${H}`);
       return true;
